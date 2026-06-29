@@ -4,6 +4,8 @@ if (!process.env.STRIPE_SECRET_KEY) {
   console.warn("STRIPE_SECRET_KEY is not set. Payment features will not work.");
 }
 
+console.log("Stripe key prefix:", process.env.STRIPE_SECRET_KEY?.substring(0, 15));
+
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "sk_test_placeholder", {
   typescript: true,
 });
